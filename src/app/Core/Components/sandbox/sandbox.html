@@ -1,0 +1,38 @@
+<p>cadastro de Investimento, ex: MXRF11</p>
+<form [formGroup]="model">
+    <div class="formInput">
+        <label for="tipo">teste</label>
+        <select formControlName="tipo" id="" required>
+            <option [value]="0">Selecione</option>
+            @for (i of tipo; track i.id){
+                <option [value]="i.id">{{i.nome}}</option>
+            }
+        </select>
+    </div>
+    <div class="formInput">
+        <label for="montante">teste</label>
+        <input formControlName="montante" placeholder="teste" type="number">
+    </div>
+    <div class="formInput">
+        <label for="investimento">teste</label>
+        <input formControlName="investimento" placeholder="teste" type="number">
+    </div>
+    <div class="formInput">
+        <label for="dividendo">teste</label>
+        <input formControlName="dividendo" placeholder="teste" type="number">
+    </div>
+    <div class="formInput">
+        <label for="dividendosMensal">teste</label>
+        <input formControlName="dividendosMensal" placeholder="teste" type="number">
+    </div>
+    <div class="formInput">
+        <label for="detalhes">teste</label>
+        <input formControlName="detalhes" placeholder="teste" type="text">
+    </div>
+    <div class="formInput">
+        <label for="titulo">teste</label>
+        <input formControlName="titulo" placeholder="teste" type="text">
+    </div>
+</form>
+<button [disabled]="disableForm()" (click)="test()">teste</button>
+<button (click)="navigate()">Voltar</button>

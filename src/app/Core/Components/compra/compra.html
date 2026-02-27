@@ -1,0 +1,13 @@
+<p>cadastro de compra, ex: 2 cotas de um modelo</p>
+<form [formGroup]="compraForm">
+    <div class="formInput">
+        <label for="preco">preço</label>
+        <input formControlName="preco" placeholder="teste" type="number">
+    </div>
+    <div class="formInput">
+        <label for="quantidade">quantidade</label>
+        <input formControlName="quantidade" placeholder="teste" type="number">
+    </div>
+</form>
+<button [disabled]="disableForm()" (click)="test()">teste</button>
+<button (click)="navigate()">Voltar</button>

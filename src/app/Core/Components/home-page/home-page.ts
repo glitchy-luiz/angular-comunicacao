@@ -1,0 +1,46 @@
+import { Component, inject, Input, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { Test } from '../../Services/test';
+import { Model } from '../../Interfaces/model';
+import { Modelo } from "../modelo/modelo";
+
+@Component({
+  selector: 'app-home-page',
+  standalone: true,
+  imports: [Modelo],
+  templateUrl: './home-page.html',
+  styleUrl: './home-page.scss',
+})
+export class HomePage implements OnInit, OnDestroy {
+  private router = inject(Router)
+  model: Model[] = [];
+  dummy: Model = {
+    tipo: {id: 0, nome: 'test'},
+    montante: 1,
+    investimento: 1,
+    dividendo: 1,
+    dividendosMensal: 1,
+    detalhes: 'test',
+    titulo: 'test'
+  }
+  
+  constructor(
+    private testService:Test,
+  ){}
+
+  ngOnInit(): void {
+    this.testService.data$.subscribe((modelList)=>{
+      if(modelList){
+        this.model = modelList
+      }
+    })
+  }
+
+  ngOnDestroy(): void {
+    // this.testService.data$.
+  }
+
+  navigate(){
+    this.router.navigate(['/test'])
+  }
+}
