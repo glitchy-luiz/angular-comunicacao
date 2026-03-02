@@ -1,3 +1,5 @@
+import { ICompra } from "./compra"
+
 export interface Model {
     tipo: Tipo,
     montante: number,
@@ -6,6 +8,7 @@ export interface Model {
     dividendosMensal: number,
     detalhes: string | null
     titulo: string
+    compras: ICompra[]
 }
 
 export interface Tipo {

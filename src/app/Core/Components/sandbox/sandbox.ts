@@ -55,7 +55,8 @@ export class Sandbox {
       dividendo: this.f.dividendo.value!,
       dividendosMensal: this.f.dividendosMensal.value!,
       detalhes: this.f.detalhes.value,
-      titulo: this.f.titulo.value!
+      titulo: this.f.titulo.value!,
+      compras: []
     }
     return obj
   }

@@ -1,6 +1,6 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ICompra } from '../../Interfaces/compra';
 import { Test } from '../../Services/test';
 
@@ -10,8 +10,10 @@ import { Test } from '../../Services/test';
   templateUrl: './compra.html',
   styleUrl: './compra.scss',
 })
-export class Compra {
+export class Compra implements OnInit {
   private route = inject(Router)
+  private activeRoute = inject(ActivatedRoute)
+  modelId: string | null = null;
 
   compraForm = new FormGroup({
     preco: new FormControl(0, Validators.required),
@@ -23,6 +25,10 @@ export class Compra {
   }
 
   constructor(private testService: Test){}
+
+  ngOnInit(): void {
+    this.modelId = this.activeRoute.snapshot.paramMap.get('id')
+  }
 
   paramForm(){
     let obj: ICompra = {
@@ -43,7 +49,7 @@ export class Compra {
 
   test(){
     let compraObj = this.paramForm()
-    this.testService.addCompra(this.idModel, compraObj)
+    this.testService.addCompra(this.modelId!, compraObj)
   }
 
   navigate(){

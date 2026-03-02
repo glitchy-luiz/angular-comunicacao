@@ -1,5 +1,5 @@
-<p>home-page works!</p>
+<p>home-page</p>
 <button id="add" (click)="navigate()">add model</button>
-@for (i of model; track i){
-    <app-modelo [id]="" [Titulo]="i.titulo" [Total]="i.montante"></app-modelo>
+@for (item of model; track item; let i = $index){
+    <app-modelo [id]="i" [Model]="item" [class]="item.tipo.nome"></app-modelo>
 }

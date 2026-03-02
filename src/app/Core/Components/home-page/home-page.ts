@@ -21,7 +21,8 @@ export class HomePage implements OnInit, OnDestroy {
     dividendo: 1,
     dividendosMensal: 1,
     detalhes: 'test',
-    titulo: 'test'
+    titulo: 'test',
+    compras: []
   }
   
   constructor(

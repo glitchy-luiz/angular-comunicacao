@@ -1,5 +1,18 @@
 <div class="modeloColuna">
-    <h3>{{Titulo()}}</h3>
+    <header>
+        <h3>{{Model().titulo}}</h3>
+        <p>{{Model().tipo.nome}}</p>
+    </header>
+    <p>Total investido: {{Model().montante}}</p>
     <button (click)="comprar()">Comprar</button>
-    <p>Total investido: {{Total()}}</p>
+    <button (click)="verDetalhe()">Detalhes</button>
+    @if (showDetails){
+        <div class="detalhes">
+            <p>{{Model().detalhes}}</p>
+            <p>Compras:</p>
+            @for (compra of Model().compras; track compra; let i = $index){
+                <ul>Valor: {{compra.preco}}, Qtd: {{compra.quantidade}} - {{compra.data | date:'dd/MM/yyyy'}}</ul>
+            }
+        </div>
+    }
 </div>

@@ -21,11 +21,19 @@ export class Test {
     this.data.next([...currentList, model])
   }
 
-  private compra = new BehaviorSubject<ICompra>()
-  compra$ = this.compra.asObservable()
-  addCompra(modelId: number, compra:ICompra){
-
+  addCompra(modelId: string, compra:ICompra){
+    const id = parseInt(modelId)
+    const currentList = this.data.value
+    currentList[id].compras.push(compra)
+    currentList[id].montante += compra.precoTotal
   }
+
+  // updateData(compra: ICompra){
+  //   const currentList = this.data.value
+  //   currentList.map((model) => {
+  //     model.montante = model.compras[0].precoTotal
+  //   })
+  // }
 
   clear(){
     this.data.next([])

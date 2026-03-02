@@ -4,5 +4,10 @@
 .modeloColuna{
     background-color: cornflowerblue;
     width: 350px;
-    height: 200px;
+    min-height: 200px;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
 }
