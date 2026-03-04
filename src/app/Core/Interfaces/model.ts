@@ -1,6 +1,7 @@
 import { ICompra } from "./compra"
 
 export interface Model {
+    id: number
     tipo: Tipo,
     montante: number,
     investimento: number,

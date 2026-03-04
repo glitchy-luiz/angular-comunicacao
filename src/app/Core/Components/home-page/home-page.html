@@ -1,5 +1,35 @@
 <p>home-page</p>
 <button id="add" (click)="navigate()">add model</button>
-@for (item of model; track item; let i = $index){
-    <app-modelo [id]="i" [Model]="item" [class]="item.tipo.nome"></app-modelo>
-}
+<div class="dash">
+    <h2>Informações Gerais</h2>
+</div>
+<div class="tipos">
+    <div class="colAcao">
+        @for (item of listAcoes; track item; let i = $index){
+            <app-modelo [Model]="item"></app-modelo>
+        }
+    </div>
+    <div class="colFiis">
+        @for (item of listFiis; track item; let i = $index){
+            <app-modelo [Model]="item"></app-modelo>
+        }
+    </div>
+    <div class="colFundo">
+        @for (item of listFundo; track item; let i = $index){
+            <app-modelo [Model]="item"></app-modelo>
+        }
+    </div>
+    <div class="colSelic">
+        @for (item of listSelic; track item; let i = $index){
+            <app-modelo [Model]="item"></app-modelo>
+        }
+    </div>
+    <div class="colFixa">
+        @for (item of listFixa; track item; let i = $index){
+            <app-modelo [Model]="item"></app-modelo>
+        }
+    </div>
+</div>
+<!-- @for (item of model; track item; let i = $index){
+    <app-modelo [id]="i" [Model]="item"></app-modelo>
+} -->

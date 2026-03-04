@@ -1,4 +1,4 @@
-<div class="modeloColuna">
+<div class="modeloColuna" [class]="Model().tipo.nome">
     <header>
         <h3>{{Model().titulo}}</h3>
         <p>{{Model().tipo.nome}}</p>
@@ -11,7 +11,10 @@
             <p>{{Model().detalhes}}</p>
             <p>Compras:</p>
             @for (compra of Model().compras; track compra; let i = $index){
-                <ul>Valor: {{compra.preco}}, Qtd: {{compra.quantidade}} - {{compra.data | date:'dd/MM/yyyy'}}</ul>
+                <div class="compra">
+                    <ul>Valor: {{compra.preco}}, Qtd: {{compra.quantidade}} - {{compra.data | date:'dd/MM/yyyy'}}</ul>
+                    <button (click)="deletarCompra(Model(), compra)">delete</button>
+                </div>
             }
         </div>
     }

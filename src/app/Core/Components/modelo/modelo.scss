@@ -11,3 +11,28 @@ header{
     display: flex;
     justify-content: space-between;
 }
+
+.compra{
+    display: flex;
+}
+
+//css dependendo do tipo
+.Ações{
+    background-color: crimson;
+}
+
+.Fiis{
+    background-color: aquamarine;
+}
+
+.Fundo.de.investimento{
+    background-color: forestgreen;
+}
+
+.Selic{
+    background-color: chocolate;
+}
+
+.Renda.fixa{
+    background-color: darkgoldenrod;
+}

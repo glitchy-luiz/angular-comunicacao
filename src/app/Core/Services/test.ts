@@ -18,14 +18,36 @@ export class Test {
   data$ = this.data.asObservable()
   sendData(model:Model){
     const currentList = this.data.value;
+    const tamanho = currentList.length - 1
+    model.id = tamanho + 1
+    if(tamanho > 0){
+      while(true){
+        if(currentList[tamanho].id != model.id){
+          break
+        }
+        model.id += 1
+      }
+    }
     this.data.next([...currentList, model])
   }
 
   addCompra(modelId: string, compra:ICompra){
     const id = parseInt(modelId)
     const currentList = this.data.value
-    currentList[id].compras.push(compra)
-    currentList[id].montante += compra.precoTotal
+    const model = currentList.filter((module) => module.id == id)
+    const indice = currentList.indexOf(model[0])
+    currentList[indice].compras.push(compra)
+    currentList[indice].montante += compra.precoTotal
+  }
+
+  delCompra(modelo: Model, compra: ICompra){
+    if (modelo.compras.includes(compra)){
+      const currentList = this.data.value
+      const i = currentList.indexOf(modelo)
+      const j = currentList[i].compras.indexOf(compra)
+      currentList[i].montante -= compra.precoTotal
+      currentList[i].compras.splice(j, 1)
+    }
   }
 
   // updateData(compra: ICompra){

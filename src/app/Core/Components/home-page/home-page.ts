@@ -14,17 +14,23 @@ import { Modelo } from "../modelo/modelo";
 export class HomePage implements OnInit, OnDestroy {
   private router = inject(Router)
   model: Model[] = [];
-  dummy: Model = {
-    tipo: {id: 0, nome: 'test'},
-    montante: 1,
-    investimento: 1,
-    dividendo: 1,
-    dividendosMensal: 1,
-    detalhes: 'test',
-    titulo: 'test',
-    compras: []
-  }
-  
+  // dummy: Model = {
+  //   id: 0,
+  //   tipo: {id: 0, nome: 'test'},
+  //   montante: 1,
+  //   investimento: 1,
+  //   dividendo: 1,
+  //   dividendosMensal: 1,
+  //   detalhes: 'test',
+  //   titulo: 'test',
+  //   compras: []
+  // }
+  listAcoes: Model[] = []
+  listFiis: Model[] = []
+  listFundo: Model[] = []
+  listSelic: Model[] = []
+  listFixa: Model[] = []
+
   constructor(
     private testService:Test,
   ){}
@@ -35,6 +41,11 @@ export class HomePage implements OnInit, OnDestroy {
         this.model = modelList
       }
     })
+    this.listAcoes = this.model.filter((modelo) => modelo.tipo.id == 1)
+    this.listFiis = this.model.filter((modelo) => modelo.tipo.id == 2)
+    this.listFundo = this.model.filter((modelo) => modelo.tipo.id == 3)
+    this.listSelic = this.model.filter((modelo) => modelo.tipo.id == 4)
+    this.listFixa = this.model.filter((modelo) => modelo.tipo.id == 5)
   }
 
   ngOnDestroy(): void {

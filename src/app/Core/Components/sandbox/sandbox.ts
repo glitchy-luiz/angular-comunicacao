@@ -30,6 +30,10 @@ export class Sandbox {
       id: 4,
       nome: 'Selic'
     },
+    {
+      id: 5,
+      nome: 'Renda fixa'
+    }
   ]
   model = new FormGroup({
     tipo: new FormControl(0, Validators.required),
@@ -49,6 +53,7 @@ export class Sandbox {
 
   paramForm(){
     let obj: Model = {
+      id: 0,
       tipo: this.tipo[this.f.tipo.value! - 1],
       montante: this.f.montante.value!,
       investimento: this.f.investimento.value!,
