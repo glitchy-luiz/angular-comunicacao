@@ -46,6 +46,15 @@ export class HomePage implements OnInit, OnDestroy {
     this.listFundo = this.model.filter((modelo) => modelo.tipo.id == 3)
     this.listSelic = this.model.filter((modelo) => modelo.tipo.id == 4)
     this.listFixa = this.model.filter((modelo) => modelo.tipo.id == 5)
+
+    this.testService.t().subscribe({
+      next: (res) => {
+        console.log(res)
+      },
+      error: (err) => {
+        console.log('erro: ' + err)
+      }
+    })
   }
 
   ngOnDestroy(): void {

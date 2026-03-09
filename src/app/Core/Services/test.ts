@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { Model } from '../Interfaces/model';
 import { ICompra } from '../Interfaces/compra';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
@@ -13,6 +14,9 @@ export class Test {
   // sendData(model:Model){
   //   this.data.next(model)
   // }
+  private http = inject(HttpClient)
+
+  // constructor(private http: HttpClient){}
 
   private data = new BehaviorSubject<Model[]>([])
   data$ = this.data.asObservable()
@@ -59,5 +63,10 @@ export class Test {
 
   clear(){
     this.data.next([])
+  }
+
+  t(){
+    const url = `https://pokeapi.co/api/v2/pokemon/delphox`
+    return this.http.get(url)
   }
 }
