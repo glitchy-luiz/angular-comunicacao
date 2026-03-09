@@ -30,6 +30,7 @@ export class HomePage implements OnInit, OnDestroy {
   listFundo: Model[] = []
   listSelic: Model[] = []
   listFixa: Model[] = []
+  totalPrice: number = 0
 
   constructor(
     private testService:Test,
@@ -55,6 +56,10 @@ export class HomePage implements OnInit, OnDestroy {
         console.log('erro: ' + err)
       }
     })
+
+    for (let index = 0; index < this.model.length; index++) {
+      this.totalPrice += this.model[index].montante
+    }
   }
 
   ngOnDestroy(): void {
